@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ridge Street build log</title>
+<meta name="claude:search" content="Progress page for Ridge Street, an alpine ski town that AI agents build in Unreal. Press play to watch the town grow from its first house, picture by picture, beside a map that fills up. Below are galleries of every building, what the crew is doing now, and the plan of the whole town. A build diary and time-lapse in snow white, shutter green and red.">
+<meta name="description" content="An alpine ski town that AI agents are building in Unreal. Press play and watch it grow from the first house.">
+<meta property="og:title" content="Ridge Street: watch AI agents build a ski town">
+<meta property="og:description" content="Press play and watch the town grow from its first house, picture by picture, beside a map that fills up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://holdoutlabs.ai/ridge-street/">
+<meta property="og:image" content="https://holdoutlabs.ai/ridge-street/thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--pine:#0d4644;--deep:#062c2c;--snow:#fbfdff;--red:#d23a2e;--lamp:#ffc457;--bg:light-dark(#fbfdff,#082424);--ink:light-dark(#0c2b2b,#eaf4f3);--soft:light-dark(#e3eeec,#113a39);--mute:light-dark(#486866,#a9c6c3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Jost,Futura,"Century Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-weight:600;font-size:clamp(36px,6vw,60px);line-height:1.02}h2{font-weight:600;font-size:clamp(28px,4vw,42px);line-height:1.08}h3{font-weight:600;font-size:18px;line-height:1.25}
+section,header{padding:clamp(28px,4vw,60px) max(16px,calc((100vw - 1240px)/2))}
+button{font:600 17px/1 Jost,Futura,sans-serif;min-height:44px;border:0;border-radius:6px;cursor:pointer;color:inherit;background:none}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+header{background:var(--pine);color:var(--snow);padding-top:clamp(16px,2.4vw,34px)}
+header>p{margin:6px 0 16px;color:#cfe4e1;max-width:60ch}
+#stage{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:10px}
+#pic,#map{position:relative;overflow:hidden;background:var(--deep);border-radius:6px}
+#pic{aspect-ratio:16/9}.im{aspect-ratio:16/9;background-color:var(--soft);display:block}#pic .im{position:absolute;inset:0;opacity:0;transition:opacity .22s}#pic .im.on{opacity:1}
+#cap{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 12px;background:linear-gradient(transparent,#04201fd9);display:flex;justify-content:space-between;align-items:end;gap:12px;font-weight:500}
+#cap b{font-size:clamp(19px,2.4vw,28px);font-weight:600;line-height:1.1}#cap span{flex:none}
+#map svg{position:absolute;inset:0;width:100%;height:100%}
+#count{position:absolute;left:12px;top:10px;color:#06302f;font-weight:600;font-size:18px;line-height:1.15}
+.ctl{display:flex;align-items:center;gap:12px;margin-top:12px}
+#play{background:var(--red);color:#fff;padding:0 20px;flex:none}#speed{flex:none;width:52px;border:2px solid #ffffff55}
+input[type=range]{flex:1;appearance:none;height:44px;background:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--lamp) var(--p,100%),#ffffff3d var(--p,100%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#ffffff3d}input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--lamp)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;border:6px solid var(--red)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:6px solid var(--red)}
+.sh{fill:#24515a;opacity:.4}.l{fill:#fff}.d{fill:#b9ccd6}.o{fill:none;stroke:#6b4430;stroke-width:.55}.r{stroke:#8fa9b5;stroke-width:.35}.ice{fill:#a9d6ea;stroke:#6b4430;stroke-width:.8}
+.h{opacity:0;transition:opacity .35s}.h.b,.h.s{opacity:1}.h.b .l,.h.b .d{fill:#f3c98b;opacity:.45}.h.b .o{stroke-dasharray:2 1.4}.h.b .sh{opacity:0}.h.a .o{stroke:var(--red);stroke-width:2}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px 14px;margin-top:22px}
+#grid button{display:block;text-align:left;font-weight:400;line-height:1.4;padding:0}
+#grid .im{border-radius:6px;margin-bottom:8px}
+#grid small{display:block;font-size:15px;color:var(--mute)}.now{color:var(--red);font-weight:600}:root[data-theme=dark] .now{color:#ff8f7f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .now{color:#ff8f7f}}
+#crewbox{background:var(--soft)}#crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px 34px;margin-top:20px}#crew p{font-size:16px;color:var(--mute);margin-top:3px}
+#plan{position:relative;margin-top:18px}#pan{overflow:auto;height:min(74vh,680px);border-radius:6px;background:#dfe9ec;overscroll-behavior-x:contain}#pan svg{display:block}
+#zoom{position:absolute;right:10px;top:10px;display:flex;gap:6px}#zoom button{width:44px;background:var(--pine);color:#fff;font-size:24px}
+#tell{min-height:3.1em;margin-top:10px;font-weight:500}.q{cursor:pointer;stroke:#3a2418;stroke-width:.5}.q:hover,.q.on{stroke:#000;stroke-width:1.8}
+#dis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 28px;margin-top:20px}#dis h3{display:flex;gap:9px;align-items:baseline}#dis i{width:15px;height:15px;border-radius:3px;flex:none;align-self:center}#dis p{font-size:16px;color:var(--mute)}
+footer{padding:26px max(16px,calc((100vw - 1240px)/2));background:var(--deep);color:#b9d2cf;font-size:15px}
+dialog{border:0;padding:0;width:min(1180px,100vw);max-width:100vw;max-height:100dvh;background:var(--bg);color:var(--ink);border-radius:8px}dialog::backdrop{background:#021716e0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px}.top button{background:var(--soft);width:44px;font-size:22px;flex:none}
+.film{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.film .im{flex:0 0 100%;scroll-snap-align:start}
+.nav{display:flex;gap:8px;align-items:center;padding:10px 16px}.nav button{background:var(--pine);color:#fff;padding:0 18px}.nav span{color:var(--mute)}
+#then{padding:4px 16px 20px}#runs{display:flex;gap:8px;overflow-x:auto;margin-top:8px}#runs figure{margin:0;flex:0 0 190px;font-size:14px;color:var(--mute)}#runs .im{border-radius:4px;margin-bottom:3px}
+@media(max-width:760px){#pan{height:56vh}#stage{grid-template-columns:minmax(0,1fr);margin-inline:-16px;gap:4px}#pic,#map{border-radius:0}#map{aspect-ratio:16/10}header>p{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Ridge Street</h1>
+<p id="line">An alpine ski town, built by AI agents in Unreal.</p>
+<div id="stage">
+<div id="pic"><span class="im"></span><span class="im"></span><div id="cap"><b></b><span></span></div></div>
+<div id="map"><svg id="grow" role="img" aria-label="Map of the town at this moment"></svg><div id="count"></div></div>
+</div>
+<div class="ctl"><button id="play">Watch it grow</button><input id="pos" type="range" min="0" max="0" value="0" aria-label="Moment in the build"><button id="speed" aria-label="Speed">1x</button></div>
+</header>
+<section><h2>What stands today</h2><div id="grid"></div></section>
+<section id="crewbox"><h2>Who is working right now</h2><div id="crew"></div></section>
+<section id="planbox"><h2>The town it becomes</h2><p id="sum" style="margin-top:8px;max-width:65ch"></p>
+<div id="plan"><div id="pan"><svg id="full" role="img" aria-label="Plan of the whole town"></svg></div><div id="zoom"><button id="less" aria-label="Zoom out">&minus;</button><button id="more" aria-label="Zoom in">+</button></div></div>
+<p id="tell">Tap a house to see what will stand there.</p><div id="dis"></div></section>
+<footer id="foot"></footer>
+<dialog id="box" aria-labelledby="bn"><div class="top"><h3 id="bn"></h3><button id="shut" aria-label="Close">&times;</button></div><div class="film" id="film" tabindex="0"></div><div class="nav"><button id="prev">Back</button><button id="next">Next</button><span id="no"></span></div><div id="then"><h3>From first draft to now</h3><div id="runs"></div></div></dialog>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),T=Date.parse;
+const when=t=>new Date(t).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* several pictures share one file: file, columns, rows, index */
+const bg=([f,c,r,i])=>`background-image:url(${esc(f)});background-size:${c*100}% ${r*100}%;background-position:${c>1?i%c/(c-1)*100:0}% ${r>1?(i/c|0)/(r-1)*100:0}%`,pic=(p,l)=>`<span class="im" role="img" aria-label="${esc(l)}" style="${bg(p)}"></span>`,got={};
+const sheet=f=>got[f]||=new Promise(ok=>{const m=new Image;m.onload=m.onerror=ok;m.src=f});
+const LAND='<image href="land.jpg" x="-760" y="-620" width="1380" height="2220" preserveAspectRatio="none"/>';
+let D=null,k=0,timer=0,speed=1,placed=false,vb=null,goal=null,moving=false,top=0,zoom=1,by={};
+/* a gable roof seen from above, lit from the south-west */
+const roof=(r,cls,id)=>{const[x,y,w,h,a]=r,q=a*Math.PI/180,c=Math.cos(q),s=Math.sin(q),wide=w>=h,nx=wide?-s:-c,ny=wide?c:-s,lit=nx*-.5+ny*-.86>0,A=lit?'l':'d',B=lit?'d':'l',sx=c*1.5+s*2.2,sy=s*1.5-c*2.2;
+ return`<g class="${cls}" id="${id}" transform="translate(${x} ${-y}) rotate(${-a})"><rect class="sh" x="${sx}" y="${sy-h}" width="${w}" height="${h}"/>`+(wide?`<rect class="${A}" y="${-h}" width="${w}" height="${h/2}"/><rect class="${B}" y="${-h/2}" width="${w}" height="${h/2}"/>`:`<rect class="${A}" y="${-h}" width="${w/2}" height="${h}"/><rect class="${B}" x="${w/2}" y="${-h}" width="${w/2}" height="${h}"/>`)+(wide?`<path class="r" d="M0 ${-h/2}H${w}"/>`:`<path class="r" d="M${w/2} ${-h}V0"/>`)+`<rect class="o" y="${-h}" width="${w}" height="${h}"/></g>`};
+const yard=(r,id)=>`<g class="h" id="${id}" transform="translate(${r[0]} ${-r[1]}) rotate(${-r[4]})"><rect class="ice o" x="3" y="-24" width="22" height="13" rx="6"/>`+[[2,-8],[7,-6],[12,-5],[17,-6],[22,-8]].map(([x,y])=>`<rect class="l o" x="${x}" y="${y}" width="3.4" height="3"/>`).join('')+'</g>';
+const near=b=>b.rect&&b.rect[1]>-700;
+function fit(list){const e=$('#map'),asp=e.clientWidth/Math.max(1,e.clientHeight);let a=-20,b=22,c=-12,d=16;
+ for(const q of list){const[x,y,w,h,r]=q.rect,z=Math.max(w,h)*(Math.abs(r)>90?-1:1);a=Math.min(a,x,x+z);b=Math.max(b,x,x+z);c=Math.min(c,y,y+z);d=Math.max(d,y,y+z)}
+ const m=14,w=Math.max(b-a+2*m,(d-c+2*m)*asp,96),h=w/asp;return[(a+b)/2-w/2,-(c+d)/2-h/2,w,h]}
+function glide(){if(!goal){moving=false;return}const f=still?1:.09;vb=vb?vb.map((v,i)=>v+(goal[i]-v)*f):goal;$('#grow').setAttribute('viewBox',vb.map(v=>v.toFixed(2)).join(' '));
+ if(vb.some((v,i)=>Math.abs(v-goal[i])>.15))requestAnimationFrame(glide);else moving=false}
+function show(i,jump){k=Math.max(0,Math.min(D.events.length-1,i));const e=D.events[k],t=T(e.t),b=by[e.b];
+ const my=k;sheet(e.img[0]).then(()=>{if(my!==k)return;const im=$('#pic').querySelectorAll('.im'),nx=im[top^1];nx.style.cssText=bg(e.img);nx.setAttribute('role','img');nx.setAttribute('aria-label',b.name);nx.classList.add('on');im[top].classList.remove('on');top^=1});
+ $('#cap b').textContent=b.name;$('#cap span').textContent=when(t);
+ let n=0;const list=[];for(const q of D.buildings){if(!q.rect)continue;const g=document.getElementById('h-'+q.id),s=T(q.seen)<=t,c=Math.min(T(q.first),T(q.seen||q.first))<=t;g.setAttribute('class','h'+(s?' s':c?' b':'')+(q.id===e.b?' a':''));if(s)n++;if((s||c)&&near(q))list.push(q)}
+ let p=0;for(const[a,c]of D.parts)if(T(a)<=t)p=c;if(k===D.events.length-1)p=D.parts.at(-1)[1];
+ $('#count').innerHTML=`${n} building${n===1?'':'s'}<br>${p} parts made`;
+ const pos=$('#pos');pos.value=k;pos.style.setProperty('--p',(100*k/Math.max(1,D.events.length-1)).toFixed(1)+'%');
+ goal=fit(list);if(jump)vb=goal.slice();if(!moving){moving=true;requestAnimationFrame(glide)}
+ const f=D.events[k+20];if(f)sheet(f.img[0])}
+function stop(){clearTimeout(timer);timer=0;$('#play').textContent=k>=D.events.length-1?'Watch it grow':'Play on'}
+function step(){if(k>=D.events.length-1){stop();return}show(k+1);const n=D.events.length;timer=setTimeout(step,Math.max(70,Math.min(420,42000/n))/speed)}
+function film(id){const b=by[id];$('#bn').textContent=b.name+'. '+b.what;$('#film').innerHTML=Array.from({length:b.pics[3]},(_,i)=>pic([...b.pics.slice(0,3),i],`${b.name}, view ${i+1}`)).join('');
+ $('#runs').innerHTML=b.runs.map(r=>`<figure>${pic(r.img,'')}${esc(when(T(r.t)))}</figure>`).join('');$('#then').hidden=b.runs.length<2;$('#box').showModal();$('#film').scrollLeft=0;num()}
+function num(){const f=$('#film'),n=f.children.length;$('#no').textContent=`${Math.round(f.scrollLeft/Math.max(1,f.clientWidth))+1} of ${n}`}
+const turn=d=>{const f=$('#film');f.scrollTo({left:(Math.round(f.scrollLeft/f.clientWidth)+d)*f.clientWidth,behavior:still?'auto':'smooth'})};
+function size(){const p=$('#pan'),s=$('#full'),cx=(p.scrollLeft+p.clientWidth/2)/Math.max(1,s.clientWidth),cy=(p.scrollTop+p.clientHeight/2)/Math.max(1,s.clientHeight),w=Math.max(p.clientWidth,p.clientHeight*1180/780)*zoom;s.setAttribute('width',w);s.setAttribute('height',w*780/1180);if(!placed){placed=p.clientWidth>0;p.scrollLeft=.55*w-p.clientWidth/2;p.scrollTop=.55*w*780/1180-p.clientHeight/2}else{p.scrollLeft=cx*w-p.clientWidth/2;p.scrollTop=cy*w*780/1180-p.clientHeight/2}}
+function draw(fresh){
+ by=Object.fromEntries(D.buildings.map(b=>[b.id,b]));const was=k,end=fresh||k>=$('#pos').max;
+ $('#grow').innerHTML=LAND+D.buildings.filter(b=>b.rect).map(b=>b.id==='rink'?yard(b.rect,'h-rink'):roof(b.rect,'h','h-'+b.id)).join('');
+ $('#line').textContent=`An alpine ski town, built by AI agents in Unreal. ${D.standing} buildings stand`+(D.plan.length?`, ${D.plan.length} more are planned.`:'.');
+ $('#pos').max=D.events.length-1;if(!timer)show(end?D.events.length-1:was,true);
+ const list=D.buildings.filter(b=>b.pics).sort((a,b)=>T(b.last)-T(a.last));
+ $('#grid').innerHTML=list.map(b=>`<button data-b="${esc(b.id)}">${pic(b.cover,b.name)}<h3>${esc(b.name)}</h3><small>${esc(b.what)}</small><small>${b.busy?'<span class="now">Being worked on</span>, ':''}${b.pics[3]} pictures, newest ${esc(when(T(b.last)))}</small></button>`).join('');
+ $('#crewbox h2').textContent=Date.now()-T(D.updated)<20*60e3?'Who is working right now':'Who was working at the last update';
+ $('#crew').innerHTML=D.crew.map(c=>`<div><h3>${esc(c.who)}</h3><p>${esc(c.says||'Busy building, no note yet.')}</p></div>`).join('')||'<p>Nobody right now.</p>';
+ const C=Object.fromEntries(D.districts.map(d=>[d.id,d.color||'#888']));$('#planbox').hidden=!D.plan.length;
+ $('#sum').textContent=`${D.plan.length} new houses in ${D.districts.length} districts around the old village, and ${D.places.length} places to find on the mountain, joined by snowmobile trails. Each one has its own idea.`;
+ const R={main:'#a58a70',lane:'#b9a28b',path:'#cdbba8',steps:'#c76f58',trail:'#2f8f83',rail:'#2b2b2b',sledge:'#b5479a',stream:'#6fb3df'};
+ $('#full').setAttribute('viewBox','-640 -440 1180 780');
+ $('#full').innerHTML=LAND+D.districts.map(d=>d.outline.length?`<polygon points="${d.outline.map(p=>p[0]+','+-p[1]).join(' ')}" fill="${esc(C[d.id])}" opacity=".13"/>`:'').join('')+D.roads.map(([t,w,p])=>`<polyline points="${p.map(q=>q[0]+','+-q[1]).join(' ')}" fill="none" stroke="${R[t]||'#999'}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`).join('')+D.buildings.filter(b=>b.rect).map(b=>{const[x,y,w,h,a]=b.rect;return`<rect class="q" data-b="${esc(b.id)}" transform="translate(${x} ${-y}) rotate(${-a})" y="${-h}" width="${w}" height="${h}" fill="#5c3a28"/>`}).join('')+D.plan.map((p,i)=>by[p[0]]?'':`<rect class="q" data-i="${i}" transform="translate(${p[2]} ${-p[3]}) rotate(${-p[6]})" y="${-p[5]}" width="${p[4]}" height="${p[5]}" fill="${esc(C[p[1]])}"/>`).join('')+D.places.map((p,i)=>`<circle class="q" data-p="${i}" cx="${p[2]}" cy="${-p[3]}" r="5" fill="#123"/>`).join('')+D.districts.map(d=>{if(!d.outline.length)return'';const x=d.outline.reduce((s,p)=>s+p[0],0)/d.outline.length,y=d.outline.reduce((s,p)=>s+p[1],0)/d.outline.length;return`<text x="${x}" y="${-y}" text-anchor="middle" font-size="19" font-weight="600" fill="#072b2b" stroke="#fff" stroke-width="4.5" paint-order="stroke" pointer-events="none">${esc(d.name)}</text>`}).join('');
+ $('#dis').innerHTML=D.districts.map(d=>`<div><h3><i style="background:${esc(C[d.id])}"></i>${esc(d.name)}, ${d.count} houses</h3><p>${esc(d.text)}</p></div>`).join('');
+ $('#foot').textContent=`Started ${when(T(D.start))}. ${D.reviews} picture runs so far. Last update ${when(T(D.updated))}.`;size()}
+$('#play').onclick=()=>{if(timer)return stop();if(k>=D.events.length-1){show(0,true)}[...new Set(D.events.map(e=>e.img[0]))].forEach(sheet);$('#play').textContent='Pause';timer=setTimeout(step,500)};
+$('#pos').oninput=e=>{clearTimeout(timer);timer=0;show(+e.target.value);stop()};
+$('#speed').onclick=e=>{speed=speed===1?2:speed===2?.5:1;e.target.textContent=speed===.5?'½x':speed+'x'};
+$('#grid').onclick=e=>{const b=e.target.closest('[data-b]');if(b)film(b.dataset.b)};
+$('#full').onclick=e=>{const q=e.target.closest('.q');if(!q)return;document.querySelectorAll('.q.on').forEach(x=>x.classList.remove('on'));q.classList.add('on');const s=q.dataset;
+ if(s.b){$('#tell').textContent=by[s.b].name+'. '+by[s.b].what;if(by[s.b].pics)film(s.b)}else if(s.i){const p=D.plan[s.i];$('#tell').textContent=`${D.districts.find(d=>d.id===p[1])?.name||''}: ${p[7]} ${p[8]?'('+p[8]+')':''}`}else{const p=D.places[s.p];$('#tell').textContent=`${p[1]}: ${p[4]}`}};
+$('#more').onclick=()=>{zoom=Math.min(8,zoom*1.6);size()};$('#less').onclick=()=>{zoom=Math.max(1,zoom/1.6);size()};
+$('#shut').onclick=()=>$('#box').close();$('#box').onclick=e=>{if(e.target===$('#box'))$('#box').close()};$('#film').onscroll=num;$('#prev').onclick=()=>turn(-1);$('#next').onclick=()=>turn(1);$('#film').onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();turn(1)}if(e.key==='ArrowLeft'){e.preventDefault();turn(-1)}};
+addEventListener('resize',()=>{if(D){show(k,true);size()}});
+const load=async first=>{try{const r=await fetch('data.json',{cache:'no-store'}),n=await r.json();if(!first&&n.updated===D.updated)return;D=n;draw(first)}catch(e){if(first)$('#line').textContent='The build data did not load. Please try again in a minute.'}};
+load(true);setInterval(()=>{if(!timer&&!$('#box').open&&!document.hidden)load(false)},90000);
+}
+</script>
+</body>
+</html>
